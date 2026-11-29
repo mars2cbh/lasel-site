@@ -32,17 +32,22 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:8
 .brand{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--on-ink)}
 .brand span{color:var(--gold)}
 nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0}
-nav ul a{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-muted);transition:color .2s}
+nav ul a{font-size:14px;letter-spacing:.12em;color:var(--on-ink-muted);transition:color .2s}
 nav ul a:hover{color:var(--on-ink)}
 
 /* hero */
 .hero{position:relative;background:radial-gradient(1200px 600px at 78% 30%,#1c2533 0%,var(--ink) 60%);color:var(--on-ink);overflow:hidden}
+.hero .wrap>div:first-child{min-width:0}
 .hero::after{content:"";position:absolute;inset:0;background:
   linear-gradient(var(--line-ink) 1px,transparent 1px) 0 0/72px 72px,
   linear-gradient(90deg,var(--line-ink) 1px,transparent 1px) 0 0/72px 72px;opacity:.35;mask-image:radial-gradient(800px 500px at 75% 40%,#000,transparent)}
-.hero .wrap{position:relative;z-index:1;min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:72px}
-.hero h1{font:500 clamp(44px,7vw,92px)/1.04 "Cormorant Garamond",serif;letter-spacing:-.01em;margin:22px 0 28px;max-width:12ch}
-.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero .wrap{position:relative;z-index:1;min-height:92vh;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:72px}
+.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-visual::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,87,.28),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-visual img{position:relative;width:270px;height:auto;border-radius:36px;border:7px solid #1f2632;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(216,194,156,.15)}
+.hero-visual .ring{position:absolute;width:520px;height:520px;border:1px solid rgba(216,194,156,.18);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero h1{font:500 clamp(38px,5.4vw,72px)/1.22 "Noto Serif KR",serif;letter-spacing:-.02em;margin:24px 0 28px}
+.hero h1 em{font-style:normal;color:var(--gold-soft)}
 .hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--on-ink-muted);max-width:560px;margin:0}
 .hero p.lead b{font-weight:500;color:var(--on-ink)}
 .rule{width:56px;height:1px;background:var(--gold);margin:40px 0 0}
@@ -76,9 +81,9 @@ section{padding:128px 0}
 .facts div{padding:22px 0}
 .facts div+div{padding-left:22px;border-left:1px solid var(--line-ink)}
 .facts b{display:block;font:500 34px/1 "Cormorant Garamond",serif;color:var(--gold-soft)}
-.facts span{font-size:12px;letter-spacing:.12em;color:var(--on-ink-muted)}
+.facts span{font-size:13px;letter-spacing:.06em;color:var(--on-ink-muted)}
 .stores{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.soon{font-size:12px;letter-spacing:.14em;color:var(--on-ink-muted);border:1px solid var(--line-ink);border-radius:999px;padding:12px 18px}
+.soon{font-size:13px;letter-spacing:.06em;color:var(--on-ink-muted);border:1px solid var(--line-ink);border-radius:999px;padding:12px 18px}
 .links{margin-top:28px;font-size:13px;letter-spacing:.06em;color:var(--on-ink-muted)}
 .links a{border-bottom:1px solid var(--line-ink);padding-bottom:2px;transition:border-color .2s,color .2s}
 .links a:hover{color:var(--on-ink);border-color:var(--gold)}
@@ -90,7 +95,7 @@ section{padding:128px 0}
 .gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:96px;padding-bottom:12px;scrollbar-width:thin}
 .gallery figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
 .gallery img{width:200px;height:auto;border-radius:18px;display:block}
-.gallery figcaption{font-size:12px;letter-spacing:.1em;color:var(--on-ink-muted);margin-top:12px}
+.gallery figcaption{font-size:13px;letter-spacing:.04em;color:var(--on-ink-muted);margin-top:12px}
 
 /* company */
 .company .card{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;border-top:1px solid var(--line);padding-top:48px}
@@ -99,7 +104,7 @@ section{padding:128px 0}
 .company dt{font-size:13px;letter-spacing:.1em;color:var(--muted)}
 .company dd{font-weight:400}
 .company dd a{border-bottom:1px solid var(--gold-soft)}
-.contact-cta{display:inline-block;margin-top:28px;padding:16px 28px;border:1px solid var(--text);font-size:13px;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+.contact-cta{display:inline-block;margin-top:28px;padding:16px 32px;border:1px solid var(--text);font-size:14px;letter-spacing:.14em;transition:background .25s,color .25s}
 .contact-cta:hover{background:var(--text);color:var(--paper)}
 
 footer{background:var(--ink);color:var(--on-ink-muted);font-size:13px}
@@ -108,6 +113,10 @@ footer .brand{font-size:18px}
 
 @media (max-width:900px){
   nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:56px;padding-top:120px}
+  .hero-visual img{width:210px}
+  .hero-visual::before{width:320px;height:320px}
+  .hero-visual .ring{width:380px;height:380px}
   .head,.feature,.company .card{grid-template-columns:1fr;gap:28px}
   .pillars{grid-template-columns:1fr}
   .pillar,.pillar+.pillar{padding:32px 0;border-left:0;border-bottom:1px solid var(--line)}
@@ -119,6 +128,8 @@ footer .brand{font-size:18px}
   .wrap{padding:0 16px}
   .phones{height:360px}
   .phones img{width:138px}
+  .hero-visual img{width:180px}
+  .hero-visual .ring{width:300px;height:300px}
   .company dl{grid-template-columns:1fr}
   .company dt{padding-bottom:0;border-bottom:0}
   .facts b{font-size:28px}
@@ -132,30 +143,33 @@ footer .brand{font-size:18px}
 <nav><div class="wrap">
   <a class="brand" href="#">BH<span>·</span>COMPANY</a>
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#games">Games</a></li>
-    <li><a href="#company">Company</a></li>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#games">게임</a></li>
+    <li><a href="#company">회사 정보</a></li>
   </ul>
 </div></nav>
 
 <header class="hero">
   <div class="wrap">
+    <div>
     <div class="eyebrow">Mobile Puzzle Game Studio</div>
-    <h1>Crafting <em>quiet</em> puzzles for curious minds.</h1>
+    <h1>생각이 머무는<br><em>퍼즐</em>을 만듭니다</h1>
     <p class="lead"><b>BHCompany</b>는 논리와 여백을 담은 모바일 퍼즐 게임을 만듭니다.<br>누구나 편안하게, 오래 즐길 수 있는 게임을 iOS와 Android에 선보입니다.</p>
     <div class="rule"></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="ring"></div><img src="voltlace/05_clear_three_stars.jpg" alt="" width="600" height="1304"></div>
   </div>
-  <div class="scroll">Scroll</div>
+  <div class="scroll">Scroll ↓</div>
 </header>
 
 <section id="about">
   <div class="wrap">
     <div class="head">
       <div>
-        <div class="eyebrow">About</div>
+        <div class="eyebrow">About · 소개</div>
         <h2>작고 단단한<br>게임을 만듭니다</h2>
       </div>
-      <p>We design relaxing logic puzzles with care for every detail — from the first tutorial to the three-hundredth stage. Accessibility and localization are part of the design from day one, not an afterthought.</p>
+      <p>첫 튜토리얼부터 300번째 스테이지까지, 모든 순간을 세심하게 설계합니다. 접근성과 다국어 지원은 나중에 덧붙이는 기능이 아니라 처음부터 디자인의 일부입니다.</p>
     </div>
     <div class="pillars">
       <div class="pillar">
@@ -181,7 +195,7 @@ footer .brand{font-size:18px}
   <div class="wrap">
     <div class="head">
       <div>
-        <div class="eyebrow">Games</div>
+        <div class="eyebrow">Games · 게임</div>
         <h2>Voltlace</h2>
       </div>
       <p>같은 색 단자를 잇고 모든 칸을 채워 회로에 전원을 넣는 퍼즐 게임입니다.<br>Link matching terminals, fill every cell, and power up the circuit.</p>
@@ -198,13 +212,13 @@ footer .brand{font-size:18px}
         </div>
         <p class="desc">쉬운 4×4 기판에서 9×9 고밀도 회로까지. 다리, 경유 단자, 벽 같은 장치가 차례로 등장하며 퍼즐의 깊이를 더합니다.</p>
         <div class="facts">
-          <div><b>300</b><span>STAGES</span></div>
-          <div><b>9</b><span>LANGUAGES</span></div>
-          <div><b>1</b><span>SOLUTION EACH</span></div>
+          <div><b>300</b><span>스테이지</span></div>
+          <div><b>9</b><span>개 언어</span></div>
+          <div><b>1</b><span>정답은 하나</span></div>
         </div>
         <div class="stores">
           <a href="https://apps.apple.com/app/id6833002128" aria-label="App Store에서 다운로드 · Download on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/ko-kr" alt="App Store에서 다운로드 · Download on the App Store" height="46" style="height:46px;width:auto;display:block"></a>
-          <span class="soon">GOOGLE PLAY · COMING SOON</span>
+          <span class="soon">Google Play 출시 예정</span>
         </div>
         <div class="links">
           <a href="https://mars2cbh.github.io/privacy-policy/voltlace/">개인정보 처리방침 · Privacy</a>
@@ -220,11 +234,11 @@ footer .brand{font-size:18px}
     </div>
 
     <div class="gallery">
-      <figure><img src="voltlace/01_map_300.jpg" alt="스테이지 맵 · Stage map" width="600" height="1304" loading="lazy"><figcaption>STAGE MAP</figcaption></figure>
-      <figure><img src="voltlace/02_normal_7x7.jpg" alt="7×7 회로 · 7×7 circuit" width="600" height="1304" loading="lazy"><figcaption>7×7 CIRCUIT</figcaption></figure>
-      <figure><img src="voltlace/03_bridge_p3.jpg" alt="다리 · Bridges" width="600" height="1304" loading="lazy"><figcaption>BRIDGES</figcaption></figure>
-      <figure><img src="voltlace/04_waypoint_p4.jpg" alt="경유 단자 · Waypoints" width="600" height="1304" loading="lazy"><figcaption>WAYPOINTS</figcaption></figure>
-      <figure><img src="voltlace/05_clear_three_stars.jpg" alt="별 3개 클리어 · Three-star clear" width="600" height="1304" loading="lazy"><figcaption>THREE-STAR CLEAR</figcaption></figure>
+      <figure><img src="voltlace/01_map_300.jpg" alt="스테이지 맵 · Stage map" width="600" height="1304" loading="lazy"><figcaption>스테이지 맵</figcaption></figure>
+      <figure><img src="voltlace/02_normal_7x7.jpg" alt="7×7 회로 · 7×7 circuit" width="600" height="1304" loading="lazy"><figcaption>7×7 회로</figcaption></figure>
+      <figure><img src="voltlace/03_bridge_p3.jpg" alt="다리 · Bridges" width="600" height="1304" loading="lazy"><figcaption>다리</figcaption></figure>
+      <figure><img src="voltlace/04_waypoint_p4.jpg" alt="경유 단자 · Waypoints" width="600" height="1304" loading="lazy"><figcaption>경유 단자</figcaption></figure>
+      <figure><img src="voltlace/05_clear_three_stars.jpg" alt="별 3개 클리어 · Three-star clear" width="600" height="1304" loading="lazy"><figcaption>별 3개 클리어</figcaption></figure>
     </div>
   </div>
 </section>
@@ -233,9 +247,9 @@ footer .brand{font-size:18px}
   <div class="wrap">
     <div class="card">
       <div>
-        <div class="eyebrow">Company</div>
+        <div class="eyebrow">Company · 회사 정보</div>
         <h2 class="serif" style="font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.1;margin:16px 0 0">사업자 정보</h2>
-        <a class="contact-cta" href="mailto:store@lasel.kr">Contact us</a>
+        <a class="contact-cta" href="mailto:store@lasel.kr">문의하기</a>
       </div>
       <dl>
         <dt>상호 · Company</dt><dd>BHCompany</dd>
