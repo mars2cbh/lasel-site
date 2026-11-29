@@ -107,9 +107,15 @@ section{padding:128px 0}
 .contact-cta{display:inline-block;margin-top:28px;padding:16px 32px;border:1px solid var(--text);font-size:14px;letter-spacing:.14em;transition:background .25s,color .25s}
 .contact-cta:hover{background:var(--text);color:var(--paper)}
 
-footer{background:var(--ink);color:var(--on-ink-muted);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:40px;padding-bottom:40px;flex-wrap:wrap}
-footer .brand{font-size:18px}
+footer{background:var(--ink);color:var(--on-ink-muted);font-size:12px;line-height:1.7;border-top:1px solid var(--line-ink)}
+footer .wrap{padding-top:36px;padding-bottom:36px}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+footer .brand{font-size:17px}
+.foot-mail{font-size:12px;letter-spacing:.04em;border-bottom:1px solid var(--line-ink);padding-bottom:2px}
+.foot-mail:hover{color:var(--on-ink);border-color:var(--gold)}
+.biz{margin:0;color:#7d838d}
+.biz i{font-style:normal;margin:0 10px;color:#3a424f}
+.copy{margin:6px 0 0;color:#5d636d}
 
 @media (max-width:900px){
   nav ul{display:none}
@@ -243,30 +249,14 @@ footer .brand{font-size:18px}
   </div>
 </section>
 
-<section id="company" class="company">
+<footer id="company">
   <div class="wrap">
-    <div class="card">
-      <div>
-        <div class="eyebrow">Company · 회사 정보</div>
-        <h2 class="serif" style="font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.1;margin:16px 0 0">사업자 정보</h2>
-        <a class="contact-cta" href="mailto:store@lasel.kr">문의하기</a>
-      </div>
-      <dl>
-        <dt>상호 · Company</dt><dd>BHCompany</dd>
-        <dt>대표자 · CEO</dt><dd>최병호</dd>
-        <dt>사업자등록번호 · Business No.</dt><dd>696-27-01883</dd>
-        <dt>사업 분야 · Business</dt><dd>모바일 게임 개발 · Mobile game development</dd>
-        <dt>이메일 · Email</dt><dd><a href="mailto:store@lasel.kr">store@lasel.kr</a></dd>
-        <dt>웹사이트 · Web</dt><dd>https://lasel.kr</dd>
-      </dl>
+    <div class="foot-top">
+      <span class="brand">BH<span style="color:var(--gold)">·</span>COMPANY</span>
+      <a class="foot-mail" href="mailto:store@lasel.kr">문의 store@lasel.kr</a>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span class="brand">BH<span style="color:var(--gold)">·</span>COMPANY</span>
-    <span>© 2026 BHCompany. All rights reserved.</span>
+    <p class="biz">상호 BHCompany<i>|</i>대표자 최병호<i>|</i>사업자등록번호 696-27-01883<i>|</i>이메일 store@lasel.kr</p>
+    <p class="copy">© 2026 BHCompany. All rights reserved.</p>
   </div>
 </footer>
 
